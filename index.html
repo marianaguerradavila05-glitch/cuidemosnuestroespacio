@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cuidemosnuestroespaciojmc.com</title>
+<meta name="description" content="Sitio educativo interactivo sobre el impacto de los residuos plásticos, creado para la comunidad estudiantil del Nacional (I.E. José María Córdoba).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EDE8D9;
+    --bg-soft: #F6F2E7;
+    --forest-deep: #16281B;
+    --forest: #2E5233;
+    --moss: #7A9B5E;
+    --moss-light: #A9C08A;
+    --ocean-deep: #123A4E;
+    --ocean: #2C7194;
+    --ocean-light: #6FA8C4;
+    --earth: #6B4A2B;
+    --sand: #C7A671;
+    --warn: #A6432A;
+    --ink: #17241A;
+    --ink-soft: #3C4A3C;
+    --line: rgba(23,36,26,0.14);
+    --radius: 18px;
+    --display: 'Fraunces', serif;
+    --body: 'Manrope', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:var(--display); margin:0; color:var(--forest-deep);}
+  p{margin:0;}
+  button{font-family:var(--body); cursor:pointer;}
+  :focus-visible{outline:3px solid var(--ocean); outline-offset:3px;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono); text-transform:uppercase; letter-spacing:0.14em;
+    font-size:12.5px; color:var(--ocean-deep); font-weight:700;
+  }
+  section{padding:96px 0;}
+  @media (max-width:720px){ section{padding:64px 0;} }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,232,217,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .brand-mark{
+    width:38px; height:38px; border-radius:10px;
+    background:linear-gradient(160deg, var(--forest) 0%, var(--ocean-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--bg-soft); font-family:var(--display); font-weight:700; font-size:15px;
+    flex-shrink:0;
+  }
+  .brand-text{font-family:var(--display); font-weight:600; font-size:16px; color:var(--forest-deep); line-height:1.15;}
+  .brand-text span{display:block; font-family:var(--mono); font-weight:400; font-size:10.5px; letter-spacing:0.06em; color:var(--ink-soft); text-transform:uppercase;}
+  nav.links{display:flex; gap:22px; font-size:14px; font-weight:600;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); position:relative; padding:4px 0;}
+  nav.links a:hover{color:var(--forest);}
+  @media (max-width:900px){ nav.links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; overflow:hidden; padding-top:64px; padding-bottom:0;}
+  .hero-inner{
+    max-width:1180px; margin:0 auto; padding:24px 24px 0;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-inner{grid-template-columns:1fr; gap:32px;} }
+
+  .hero h1{
+    font-size:clamp(34px, 5vw, 58px); font-weight:600; line-height:1.06; letter-spacing:-0.01em;
+    color:var(--forest-deep); margin-top:14px;
+  }
+  .hero h1 em{font-style:italic; color:var(--ocean-deep);}
+  .hero-lede{margin-top:20px; font-size:17.5px; color:var(--ink-soft); max-width:46ch;}
+  .hero-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+  .badge{
+    font-family:var(--mono); font-size:12.5px; font-weight:500; letter-spacing:0.02em;
+    padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+    background:var(--bg-soft); color:var(--ink-soft);
+  }
+  .badge.strong{background:var(--forest-deep); color:var(--bg-soft); border-color:var(--forest-deep);}
+  .hero-ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:999px; font-weight:700; font-size:14.5px;
+    text-decoration:none; border:2px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--forest); color:var(--bg-soft); box-shadow:0 6px 0 var(--forest-deep);}
+  .btn-primary:hover{box-shadow:0 8px 0 var(--forest-deep);}
+  .btn-primary:disabled{opacity:0.45; cursor:not-allowed; transform:none; box-shadow:0 6px 0 var(--forest-deep);}
+  .btn-ghost{background:transparent; color:var(--forest-deep); border-color:var(--forest-deep);}
+
+  /* hero scene */
+  .scene{position:relative; aspect-ratio:1/1; border-radius:28px; overflow:hidden; background:linear-gradient(180deg, #BFE0EE 0%, #8FC3D9 32%, var(--ocean) 58%, var(--ocean-deep) 100%);}
+  .scene svg{position:absolute; inset:0; width:100%; height:100%;}
+  .drift{animation:drift 9s ease-in-out infinite;}
+  .drift2{animation:drift 12s ease-in-out infinite reverse;}
+  .drift3{animation:drift 7.5s ease-in-out infinite;}
+  @keyframes drift{
+    0%,100%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(16px) rotate(6deg);}
+  }
+  .bob{animation:bob 6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--bg-soft); padding:22px 0; margin-top:64px; overflow:hidden;
+  }
+  .strip-track{display:flex; gap:56px; font-family:var(--mono); font-size:13px; font-weight:500; color:var(--ink-soft); white-space:nowrap; animation:scroll-strip 28s linear infinite;}
+  @keyframes scroll-strip{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .strip-track span b{color:var(--warn); font-weight:700;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{max-width:680px; margin-bottom:48px;}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px); font-weight:600; margin-top:12px; line-height:1.12;}
+  .sec-head p{margin-top:16px; font-size:16.5px; color:var(--ink-soft);}
+  .sec-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+
+  /* ---------- GENERATIONAL COUNTER (signature) ---------- */
+  .counter-section{background:var(--forest-deep); color:var(--bg-soft);}
+  .counter-section .eyebrow{color:var(--moss-light);}
+  .counter-section .sec-head h2{color:var(--bg-soft);}
+  .counter-section .sec-head p{color:#C9D3C4;}
+
+  .counter-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:start;}
+  @media (max-width:920px){ .counter-grid{grid-template-columns:1fr;} }
+
+  .waste-picker{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-height:520px; overflow-y:auto; padding-right:6px;}
+  @media (max-width:640px){ .waste-picker{grid-template-columns:repeat(2,1fr);} }
+  .waste-picker::-webkit-scrollbar{width:6px;}
+  .waste-picker::-webkit-scrollbar-thumb{background:rgba(246,242,231,0.25); border-radius:99px;}
+  .waste-card{
+    background:rgba(246,242,231,0.06); border:1px solid rgba(246,242,231,0.16); border-radius:14px;
+    padding:14px 14px; text-align:left; color:var(--bg-soft); transition:background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .waste-card:hover{background:rgba(246,242,231,0.12); transform:translateY(-2px);}
+  .waste-card.active{background:var(--moss); border-color:var(--moss); color:var(--forest-deep);}
+  .waste-card .nm{font-weight:700; font-size:13.5px; display:block; line-height:1.25;}
+  .waste-card .yr{font-family:var(--mono); font-size:11.5px; opacity:.8; display:block; margin-top:5px;}
+
+  .dial-panel{
+    position:sticky; top:96px;
+    background:rgba(246,242,231,0.05); border:1px solid rgba(246,242,231,0.14); border-radius:22px;
+    padding:36px; display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .dial-wrap{position:relative; width:220px; height:220px; margin:0 auto;}
+  .dial-wrap svg{width:100%; height:100%;}
+  #needle{transform-origin:110px 110px; transition:transform 1.1s cubic-bezier(.2,.9,.25,1);}
+  .dial-readout{margin-top:22px;}
+  .dial-readout .big{font-family:var(--mono); font-size:15px; letter-spacing:.08em; color:var(--moss-light); text-transform:uppercase; font-weight:700;}
+  .dial-readout .gens{font-family:var(--display); font-size:44px; font-weight:600; color:var(--bg-soft); margin-top:6px; line-height:1;}
+  .dial-readout .gens small{font-family:var(--body); font-size:14.5px; font-weight:600; display:block; margin-top:6px; color:#C9D3C4;}
+  .dial-caption{margin-top:18px; font-size:14.5px; color:#C9D3C4; max-width:38ch;}
+  .dial-caption b{color:var(--sand); font-weight:700;}
+
+  /* ---------- BAR CHART ---------- */
+  .chart-card{background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius); padding:36px;}
+  .bar-row{display:grid; grid-template-columns:190px 1fr 130px; align-items:center; gap:16px; padding:9px 0; border-bottom:1px dashed var(--line);}
+  .bar-row:last-child{border-bottom:none;}
+  .bar-label{font-weight:700; font-size:13.5px; color:var(--ink);}
+  .bar-track{background:rgba(23,36,26,0.06); border-radius:999px; height:13px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, var(--ocean), var(--forest)); width:0%; transition:width 1.1s ease;}
+  .bar-fill.warn{background:linear-gradient(90deg, var(--sand), var(--warn));}
+  .bar-fill.good{background:linear-gradient(90deg, var(--moss-light), var(--moss));}
+  .bar-value{font-family:var(--mono); font-size:12px; text-align:right; color:var(--ink-soft);}
+  .chart-note{margin-top:22px; font-size:13px; color:var(--ink-soft); font-style:italic;}
+  @media (max-width:640px){ .bar-row{grid-template-columns:100px 1fr 66px; gap:8px;} .bar-label{font-size:11.5px;} }
+
+  /* ---------- IMPACT FLIP CARDS ---------- */
+  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:980px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .impact-grid{grid-template-columns:1fr;} }
+
+  .flip-card{perspective:1400px; height:290px;}
+  .flip-inner{position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d;}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; padding:24px; display:flex; flex-direction:column;}
+  .flip-front{background:var(--bg-soft); border:1px solid var(--line); justify-content:space-between;}
+  .flip-front .ic{width:38px; height:38px;}
+  .flip-front h3{font-size:19px; margin-top:14px; font-weight:600; line-height:1.2;}
+  .flip-front .tap{font-family:var(--mono); font-size:11px; color:var(--ocean-deep); text-transform:uppercase; letter-spacing:.08em; font-weight:700;}
+  .flip-back{background:var(--ocean-deep); color:var(--bg-soft); transform:rotateY(180deg); justify-content:center;}
+  .flip-back p{font-size:14px; line-height:1.55; color:#E4EEF1;}
+  .flip-back .tap{font-family:var(--mono); font-size:11px; color:var(--sand); text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-top:14px;}
+
+  /* ---------- FACTS ACCORDION ---------- */
+  .facts-list{border-top:1px solid var(--line);}
+  .fact-item{border-bottom:1px solid var(--line);}
+  .fact-q{
+    width:100%; text-align:left; background:none; border:none; padding:22px 4px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    font-family:var(--display); font-size:18px; font-weight:500; color:var(--forest-deep);
+  }
+  .fact-q .num{font-family:var(--mono); font-size:12.5px; color:var(--ocean); margin-right:14px; font-weight:700;}
+  .fact-plus{width:26px; height:26px; border-radius:50%; border:1.5px solid var(--forest-deep); flex-shrink:0; position:relative;}
+  .fact-plus::before,.fact-plus::after{content:''; position:absolute; background:var(--forest-deep); top:50%; left:50%; transform:translate(-50%,-50%);}
+  .fact-plus::before{width:11px; height:2px;}
+  .fact-plus::after{width:2px; height:11px; transition:transform .2s ease;}
+  .fact-item.open .fact-plus::after{transform:translate(-50%,-50%) rotate(90deg); opacity:0;}
+  .fact-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .fact-a-inner{padding:0 4px 24px 40px; font-size:15.5px; color:var(--ink-soft); max-width:64ch;}
+  .fact-item.open .fact-a{max-height:220px;}
+
+  /* ---------- GAME ---------- */
+  .game-section{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .game-panel{background:var(--bg); border:1px solid var(--line); border-radius:22px; padding:26px;}
+  .game-hud{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;}
+  .hud-stat{font-family:var(--mono); font-weight:700; font-size:13.5px; color:var(--forest-deep); background:var(--bg-soft); padding:8px 14px; border-radius:999px; border:1px solid var(--line);}
+  .game-stage{position:relative; height:420px; border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    background:linear-gradient(180deg, #BFE0EE 0%, #E7F1DD 60%, #7A9B5E 60%, #3F5C31 100%);}
+  .game-item{position:absolute; font-size:34px; cursor:pointer; user-select:none; line-height:1; filter:drop-shadow(0 3px 3px rgba(0,0,0,0.18)); transition:transform .1s ease; background:none; border:none; padding:0;}
+  .game-item:hover{transform:scale(1.18);}
+  .game-overlay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:rgba(22,40,27,0.88); color:var(--bg-soft); text-align:center; padding:24px;}
+  .game-overlay h3{color:var(--bg-soft); font-size:24px;}
+  .game-overlay p{color:#DCE6D6; max-width:40ch; font-size:14.5px;}
+  .game-legend{display:flex; gap:20px; margin-top:16px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); justify-content:center;}
+  .game-legend b{font-weight:700; color:var(--ink);}
+  .toast{position:absolute; font-family:var(--mono); font-weight:700; font-size:12.5px; pointer-events:none; animation:toastUp 1s ease forwards; white-space:nowrap;}
+  @keyframes toastUp{0%{opacity:1; transform:translateY(0);} 100%{opacity:0; transform:translateY(-32px);}}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-card{background:var(--bg-soft); border:1px solid var(--line); border-radius:22px; padding:36px; max-width:720px; margin:0 auto;}
+  .quiz-progress{display:flex; gap:6px; margin-bottom:26px;}
+  .quiz-dot{width:100%; height:5px; border-radius:999px; background:var(--line);}
+  .quiz-dot.done{background:var(--moss);}
+  .quiz-dot.current{background:var(--ocean);}
+  .quiz-q{font-family:var(--display); font-size:20px; font-weight:600; color:var(--forest-deep); margin-bottom:20px; line-height:1.3;}
+  .quiz-opts{display:flex; flex-direction:column; gap:10px;}
+  .quiz-opt{text-align:left; padding:14px 18px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); font-weight:600; font-size:14.5px; color:var(--ink); transition:border-color .15s ease, background .15s ease;}
+  .quiz-opt:hover:not(:disabled){border-color:var(--ocean);}
+  .quiz-opt.correct{border-color:var(--moss); background:rgba(122,155,94,0.2);}
+  .quiz-opt.incorrect{border-color:var(--warn); background:rgba(166,67,42,0.14);}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-footer{display:flex; justify-content:space-between; align-items:center; margin-top:26px;}
+  .quiz-score-note{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+  .quiz-result h3{font-size:26px;}
+  .quiz-result p{margin-top:14px; color:var(--ink-soft); font-size:15px;}
+  .quiz-result{text-align:center;}
+
+  /* ---------- PLEDGE ---------- */
+  .pledge-section{background:var(--forest); color:var(--bg-soft); border-radius:28px; margin:0 24px; padding:64px 8px;}
+  .pledge-inner{max-width:1180px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  @media (max-width:880px){ .pledge-inner{grid-template-columns:1fr; gap:32px;} }
+  .pledge-section .eyebrow{color:var(--moss-light);}
+  .pledge-section h2{color:var(--bg-soft); font-size:clamp(26px,3.2vw,36px); margin-top:12px;}
+  .pledge-section p.lede{margin-top:16px; color:#DCE6D6; font-size:16px; max-width:44ch;}
+  .pledge-list{display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+  .pledge-item{
+    display:flex; align-items:center; gap:14px; background:rgba(246,242,231,0.08);
+    border:1px solid rgba(246,242,231,0.18); border-radius:14px; padding:16px 18px; cursor:pointer;
+    transition:background .15s ease;
+  }
+  .pledge-item:hover{background:rgba(246,242,231,0.14);}
+  .pledge-item input{width:20px; height:20px; accent-color:var(--sand); flex-shrink:0;}
+  .pledge-item span{font-size:14.5px; font-weight:600;}
+  .pledge-meter{margin-top:26px;}
+  .pledge-meter-track{height:10px; border-radius:999px; background:rgba(246,242,231,0.15); overflow:hidden;}
+  .pledge-meter-fill{height:100%; width:0%; background:var(--sand); border-radius:999px; transition:width .4s ease;}
+  .pledge-meter-label{font-family:var(--mono); font-size:12.5px; margin-top:10px; color:#DCE6D6;}
+
+  /* ---------- SHARE / QR ---------- */
+  .share-card{display:flex; align-items:center; gap:36px; background:var(--forest-deep); border-radius:24px; padding:40px; color:var(--bg-soft); flex-wrap:wrap;}
+  .share-qr{background:var(--bg-soft); padding:14px; border-radius:16px; flex-shrink:0; line-height:0;}
+  .share-qr img{width:150px; height:150px; display:block;}
+  .share-text h3{color:var(--bg-soft); font-size:24px;}
+  .share-text p{color:#C9D3C4; margin-top:10px; max-width:48ch;}
+  .share-text .footer-url{margin-top:16px; display:inline-block; background:transparent; color:var(--sand); border-color:var(--sand);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:56px 0 40px; border-top:1px solid var(--line);}
+  .footer-inner{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;}
+  .footer-left .brand-text{font-size:17px;}
+  .footer-url{
+    font-family:var(--mono); font-size:14px; font-weight:700; color:var(--ocean-deep);
+    padding:10px 16px; border:1.5px solid var(--ocean-deep); border-radius:999px;
+    text-decoration:none;
+  }
+  .footer-fine{margin-top:28px; font-size:12.5px; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:20px;}
+
+  .divider-strip{height:10px; width:100%; background:repeating-linear-gradient(90deg, var(--moss) 0 24px, var(--ocean) 24px 48px, var(--earth) 48px 72px);}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">JMC</span>
+      <span class="brand-text">Cuidemos Nuestro Espacio
+        <span>I.E. José María Córdoba · El Nacional</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#reloj">Reloj generacional</a>
+      <a href="#comparativa">Comparativa</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#datos">Sabías que</a>
+      <a href="#juego">Juego</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Educación ambiental · Estudiantes del Nacional</span>
+        <h1>Lo que botamos hoy <em>lo hereda</em> quien camine mañana estos pasillos.</h1>
+        <p class="hero-lede">Un espacio interactivo para entender, con datos reales, cuánto tiempo permanece cada envoltorio, botella o desecho en nuestro entorno — y qué le hace a la tierra, al agua y a nosotros mismos mientras tanto.</p>
+        <div class="hero-badges">
+          <span class="badge strong">🌱 Hecho por y para la comunidad del Nacional</span>
+          <span class="badge">cuidemosnuestroespaciojmc.com</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#reloj" class="btn btn-primary">Explorar el reloj generacional</a>
+          <a href="#juego" class="btn btn-ghost">Ir a jugar</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="330" cy="60" r="34" fill="#F6F2E7" opacity="0.85"/>
+          <path d="M0,190 Q100,150 200,185 T400,175 V400 H0 Z" fill="#3A6B44" opacity="0.55"/>
+          <rect x="0" y="185" width="400" height="215" fill="url(#waterGrad)"/>
+          <defs>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2C7194"/>
+              <stop offset="1" stop-color="#0E2C3B"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,360 Q120,335 220,362 T400,350 V400 H0 Z" fill="#4A3018"/>
+          <path d="M0,375 Q140,358 260,378 T400,368 V400 H0 Z" fill="#6B4A2B"/>
+
+          <g class="drift">
+            <ellipse cx="90" cy="230" rx="16" ry="6" fill="#EDE8D9" opacity="0.9"/>
+            <rect x="82" y="222" width="16" height="20" rx="3" fill="#EDE8D9" opacity="0.85"/>
+          </g>
+          <g class="drift2">
+            <rect x="240" y="255" width="26" height="9" rx="4.5" fill="#C7A671"/>
+          </g>
+          <g class="drift3">
+            <circle cx="180" cy="290" r="7" fill="#A6432A" opacity="0.85"/>
+          </g>
+          <g class="bob">
+            <path d="M300,210 q10,-14 20,0 q-10,10 -20,0 Z" fill="#EDE8D9" opacity="0.8"/>
+          </g>
+          <g class="drift" style="animation-delay:-3s">
+            <rect x="130" y="320" width="34" height="6" rx="3" fill="#F6F2E7" opacity="0.7"/>
+          </g>
+
+          <g opacity="0.8">
+            <path d="M60,320 q10,-8 20,0 q-10,8 -20,0 Z" fill="#A9C08A"/>
+            <path d="M320,330 q10,-8 20,0 q-10,8 -20,0 Z" fill="#A9C08A"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>Una botella PET tarda hasta <b>500 años</b> en descomponerse</span>
+        <span>Un vaso de icopor puede tardar <b>más de 1.000.000 de años</b></span>
+        <span>Colombia genera cerca de <b>1,2 millones de toneladas</b> de residuos plásticos al año</span>
+        <span>Menos del <b>10%</b> del plástico producido en el mundo se recicla</span>
+        <span>Una botella PET tarda hasta <b>500 años</b> en descomponerse</span>
+        <span>Un vaso de icopor puede tardar <b>más de 1.000.000 de años</b></span>
+        <span>Colombia genera cerca de <b>1,2 millones de toneladas</b> de residuos plásticos al año</span>
+        <span>Menos del <b>10%</b> del plástico producido en el mundo se recicla</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATIONAL COUNTER -->
+  <section class="counter-section" id="reloj">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">El reloj generacional</span>
+        <h2>¿Cuántas generaciones de estudiantes del Nacional verán desaparecer este residuo?</h2>
+        <p>Elige un desecho de la lista. Calculamos cuántos ciclos escolares completos (12 años, de preescolar a grado once) pasarán antes de que se descomponga por completo.</p>
+      </div>
+
+      <div class="counter-grid">
+        <div class="waste-picker" id="wastePicker"></div>
+
+        <div class="dial-panel">
+          <div class="dial-wrap">
+            <svg viewBox="0 0 220 220">
+              <path d="M20,110 A90,90 0 0 1 200,110" fill="none" stroke="rgba(246,242,231,0.15)" stroke-width="14" stroke-linecap="round"/>
+              <path id="dialProgress" d="M20,110 A90,90 0 0 1 200,110" fill="none" stroke="#C7A671" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.9,.25,1)"/>
+              <g id="needle">
+                <line x1="110" y1="110" x2="110" y2="34" stroke="#F6F2E7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="110" cy="110" r="8" fill="#F6F2E7"/>
+              </g>
+            </svg>
+          </div>
+          <div class="dial-readout">
+            <span class="big" id="dialItem">Selecciona un residuo</span>
+            <div class="gens" id="dialGens">—
+              <small id="dialSmall">Toca una tarjeta para comenzar</small>
+            </div>
+          </div>
+          <p class="dial-caption" id="dialCaption">Cada tarjeta representa un objeto común en nuestro colegio y su entorno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-strip" aria-hidden="true"></div>
+
+  <!-- COMPARATIVE CHART -->
+  <section id="comparativa">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Comparativa</span>
+        <h2>De semanas a milenios: la brecha entre lo biodegradable y lo que no.</h2>
+        <p>La escala de la barra es logarítmica porque la diferencia es enorme: una cáscara de fruta y un vaso de icopor no se pueden comparar en la misma línea recta.</p>
+      </div>
+
+      <div class="chart-card">
+        <div id="barChart"></div>
+        <p class="chart-note">* Tiempos de descomposición aproximados, según los rangos más citados en programas de educación ambiental. El tiempo real varía según la temperatura, la humedad, la luz solar y si el residuo está enterrado, a la intemperie o en el agua.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT ON PEOPLE -->
+  <section id="impacto" style="background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">No es solo la tierra</span>
+        <h2>El peso que estos residuos dejan en quienes vivimos alrededor.</h2>
+        <p>Detrás de cada envoltorio hay un efecto directo sobre la salud, el ambiente cercano y la forma en que nos vemos como comunidad. Toca cada tarjeta para conocerlo.</p>
+      </div>
+
+      <div class="impact-grid" id="impactGrid"></div>
+    </div>
+  </section>
+
+  <!-- FACTS ACCORDION -->
+  <section id="datos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Sabías que</span>
+        <h2>Datos que vale la pena llevarse al salón.</h2>
+        <p>Una selección de hechos para compartir en clase, en carteleras o en las redes del colegio.</p>
+      </div>
+      <div class="facts-list" id="factsList"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="juego" class="game-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Zona de juego</span>
+        <h2>No dejes que los desechos caigan a la tierra</h2>
+        <p>Toca los residuos plásticos antes de que lleguen al suelo. Deja caer las cáscaras y hojas — esas sí pueden compostarse tranquilas.</p>
+      </div>
+
+      <div class="game-panel">
+        <div class="game-hud">
+          <span class="hud-stat" id="hudScore">Puntos: 0</span>
+          <span class="hud-stat" id="hudLives">❤️❤️❤️</span>
+          <span class="hud-stat" id="hudTime">Tiempo: 45s</span>
+        </div>
+        <div class="game-stage" id="gameStage">
+          <div class="game-overlay">
+            <h3>🌍 ¿Listo para salvar el patio?</h3>
+            <p>Tienes 45 segundos y 3 vidas. Cada residuo plástico que toque el suelo te cuesta una vida. Cada cáscara u hoja que atrapes por error, resta puntos.</p>
+            <button class="btn btn-primary" id="gameStartBtn">Empezar juego</button>
+          </div>
+        </div>
+        <div class="game-legend">
+          <span><b>🧴🥤🛍️🥡🧃🪥🍽️🥛</b> — atrápalos, son plástico o icopor</span>
+          <span><b>🍌🍂🍎🥭</b> — déjalos caer, se pueden compostar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Pon a prueba lo aprendido</span>
+        <h2>¿Qué tanto sabes sobre los residuos?</h2>
+        <p>Ocho preguntas rápidas con lo que acabas de ver: tiempos de descomposición, impacto en la salud y en el entorno.</p>
+      </div>
+
+      <div class="quiz-card">
+        <div id="quizActive">
+          <div class="quiz-progress" id="quizProgress"></div>
+          <div id="quizBody"></div>
+          <div class="quiz-footer">
+            <span class="quiz-score-note" id="quizProgressLabel"></span>
+            <button class="btn btn-primary" id="quizNextBtn" disabled>Siguiente</button>
+          </div>
+        </div>
+        <div id="quizResult" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLEDGE -->
+  <section id="compromiso">
+    <div class="wrap">
+      <div class="pledge-section">
+        <div class="pledge-inner">
+          <div>
+            <span class="eyebrow">Tu compromiso</span>
+            <h2>No hace falta esperar a que alguien más empiece.</h2>
+            <p class="lede">Marca las acciones que te comprometes a cumplir esta semana en el colegio y en tu casa. Es un ejercicio para ti — nadie más lo ve, pero tú sabrás si lo cumpliste.</p>
+            <div class="pledge-meter">
+              <div class="pledge-meter-track"><div class="pledge-meter-fill" id="pledgeFill"></div></div>
+              <p class="pledge-meter-label" id="pledgeLabel">0 de 6 compromisos marcados</p>
+            </div>
+          </div>
+          <div class="pledge-list" id="pledgeList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARE / QR -->
+  <section>
+    <div class="wrap">
+      <div class="share-card">
+        <div class="share-qr">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https%3A%2F%2Fcuidemosnuestroespaciojmc.com" alt="Código QR que dirige a cuidemosnuestroespaciojmc.com" width="150" height="150" loading="lazy">
+        </div>
+        <div class="share-text">
+          <span class="eyebrow" style="color:var(--moss-light)">Comparte este espacio</span>
+          <h3>Escanea y comparte con un compañero</h3>
+          <p>Pega este código en la cartelera del salón o compártelo en el grupo del curso para que más estudiantes del Nacional recorran el sitio.</p>
+          <a class="footer-url" href="https://cuidemosnuestroespaciojmc.com" target="_blank" rel="noopener">cuidemosnuestroespaciojmc.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="brand-text" style="display:block; font-size:19px;">Cuidemos Nuestro Espacio</span>
+        <span style="font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;">Institución Educativa José María Córdoba · El Nacional</span>
+      </div>
+      <a class="footer-url" href="https://cuidemosnuestroespaciojmc.com" target="_blank" rel="noopener">cuidemosnuestroespaciojmc.com</a>
+    </div>
+    <p class="footer-fine">Sitio educativo elaborado para la comunidad estudiantil del Nacional (I.E. José María Córdoba). Las cifras de descomposición y generación de residuos son estimaciones divulgativas de referencia general, utilizadas con fines de sensibilización ambiental.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const wasteItems = [
+  { id:'chicle', name:'Chicle', years:5, caption:'La goma base es un polímero sintético: se pega al pavimento y tarda años en desprenderse por completo.' },
+  { id:'malla', name:'Malla de frutas/verduras', years:50, caption:'Esta red plástica es una de las más peligrosas para aves y pequeños animales, que quedan atrapados en ella.' },
+  { id:'hisopo', name:'Copito con vástago plástico', years:100, caption:'El algodón se degrada rápido, pero el vástago plástico permanece mucho más tiempo y es muy pequeño para reciclarse.' },
+  { id:'tapa', name:'Tapa de botella', years:100, caption:'Pequeña, liviana y una de las más encontradas en limpiezas de playas y quebradas: la confunden con comida muchas especies.' },
+  { id:'envoltorio', name:'Envoltorio de snack metalizado', years:80, caption:'Combina plástico y aluminio en capas que son casi imposibles de separar en el reciclaje convencional.' },
+  { id:'bolsa', name:'Bolsa plástica', years:150, caption:'Se usa en promedio menos de 20 minutos y puede seguir en el ambiente por más de un siglo, fragmentándose en microplásticos.' },
+  { id:'cubiertos', name:'Cubiertos plásticos desechables', years:200, caption:'Muy livianos para las bandas de reciclaje: casi siempre terminan en relleno sanitario tras un solo uso.' },
+  { id:'pitillo', name:'Pitillo plástico', years:200, caption:'Demasiado pequeño para reciclarse en la mayoría de plantas; termina casi siempre en rellenos, ríos o el mar.' },
+  { id:'champu', name:'Botella de champú (HDPE)', years:400, caption:'Aunque el HDPE sí se recicla en muchas plantas, sin ese proceso puede permanecer siglos en un relleno o vertedero.' },
+  { id:'vasoplastico', name:'Vaso plástico desechable', years:450, caption:'Un vaso usado en minutos durante el descanso puede seguir intacto en un relleno sanitario dentro de cuatro siglos.' },
+  { id:'cepillo', name:'Cepillo de dientes plástico', years:500, caption:'Cada cepillo que se ha usado alguna vez en la historia moderna probablemente todavía existe en algún lugar del planeta.' },
+  { id:'botella', name:'Botella PET', years:500, caption:'La botella de agua o gaseosa que usamos en el descanso puede seguir existiendo cuando ya no exista ni el nombre del colegio en su forma actual.' },
+  { id:'panal', name:'Pañal desechable', years:500, caption:'Compuesto por varias capas de plástico y absorbentes sintéticos; uno de los residuos de mayor volumen en rellenos sanitarios.' },
+  { id:'bandeja', name:'Bandeja de icopor', years:1000000, caption:'El poliestireno expandido de las bandejas de comida prácticamente no se descompone: solo se fragmenta cada vez más.' },
+  { id:'icopor', name:'Vaso de icopor', years:1000000, caption:'El poliestireno expandido prácticamente no se descompone: se fragmenta en partículas cada vez más pequeñas para siempre.' },
+];
+
+const compareItems = [
+  { name:'Cáscara de banano', years:0.08, cls:'good', label:'2–5 semanas' },
+  { name:'Hoja de papel', years:0.06, cls:'good', label:'2–4 semanas' },
+  { name:'Chicle', years:5, cls:'warn', label:'5 años' },
+  { name:'Malla de frutas', years:50, cls:'warn', label:'50 años' },
+  { name:'Tapa de botella', years:100, cls:'warn', label:'100 años' },
+  { name:'Bolsa plástica', years:150, cls:'warn', label:'150 años' },
+  { name:'Pitillo plástico', years:200, cls:'warn', label:'200 años' },
+  { name:'Botella PET', years:500, cls:'warn', label:'500 años' },
+  { name:'Pañal desechable', years:500, cls:'warn', label:'500 años' },
+  { name:'Vaso de icopor', years:1000000, cls:'warn', label:'≈ 1.000.000 años' },
+];
+
+const impactCards = [
+  {
+    title:'Salud de estudiantes',
+    icon:'health',
+    back:'La quema de plástico en lotes o zonas cercanas al colegio libera dioxinas y furanos, sustancias que irritan las vías respiratorias y se han asociado con problemas a largo plazo, especialmente en niños y adolescentes cuyo sistema respiratorio aún se está desarrollando.'
+  },
+  {
+    title:'Agua y suelo del entorno',
+    icon:'water',
+    back:'Los residuos que llegan a quebradas y caños cercanos tapan drenajes y favorecen inundaciones; al fragmentarse liberan microplásticos que contaminan el agua que después puede usarse para el consumo o el riego.'
+  },
+  {
+    title:'Fauna cercana',
+    icon:'animal',
+    back:'Aves, perros y otros animales del entorno confunden tapas, bolsas y colillas con comida. Esto puede causarles obstrucciones digestivas o intoxicación, y afecta a especies que conviven con nosotros a diario.'
+  },
+  {
+    title:'Conciencia y comunidad',
+    icon:'people',
+    back:'Un espacio lleno de basura comunica descuido y le resta valor al esfuerzo colectivo del colegio. Cómo cuidamos lo compartido dice mucho de cómo nos cuidamos entre nosotros como comunidad del Nacional.'
+  },
+];
+
+const facts = [
+  { q:'¿Por qué el icopor casi nunca aparece como "reciclable" en la práctica?', a:'Aunque técnicamente es reciclable, el poliestireno expandido es tan liviano y voluminoso que rara vez resulta rentable transportarlo y procesarlo, por lo que la mayoría de plantas de reciclaje no lo reciben.' },
+  { q:'¿Qué son los microplásticos y por qué importan?', a:'Son fragmentos de plástico menores a 5 mm que resultan de la fragmentación de residuos más grandes. Se han encontrado en agua potable, sal de mesa y alimentos, y su efecto acumulado en el cuerpo humano todavía se está estudiando.' },
+  { q:'¿El plástico "biodegradable" se descompone rápido?', a:'No siempre. Muchos plásticos etiquetados como biodegradables requieren condiciones industriales específicas (temperatura y humedad controladas) que no se dan en un relleno sanitario común, así que pueden tardar casi lo mismo que un plástico convencional.' },
+  { q:'¿Qué pasa con el plástico que llega a un río?', a:'La mayoría de residuos plásticos que llegan al mar no nacieron ahí: llegan arrastrados desde calles, caños y ríos. Un envoltorio dejado a varios kilómetros de la costa puede terminar igual en un ecosistema marino.' },
+  { q:'¿Reciclar soluciona el problema por sí solo?', a:'Ayuda, pero no basta: reducir cuánto generamos y reutilizar lo que ya existe tiene más impacto que solo depositar en la caneca correcta, porque el reciclaje de plástico pierde calidad cada vez que se reprocesa.' },
+];
+
+const pledgeOptions = [
+  'Llevar una botella o termo reutilizable al colegio',
+  'Separar mis residuos en el punto ecológico',
+  'Decir no a un pitillo o cubierto plástico esta semana',
+  'Recoger al menos un residuo que no sea mío en el patio',
+  'Hablarle a un compañero sobre lo que aprendí aquí',
+  'Reutilizar un envase antes de botarlo',
+];
+
+const quizQuestions = [
+  { q:'¿Cuánto tarda aproximadamente en descomponerse una botella PET?', options:['5 años','50 años','500 años','5.000 años'], correct:2 },
+  { q:'¿Cuál de estos residuos tarda MÁS en desaparecer del ambiente?', options:['Cáscara de banano','Bolsa plástica','Vaso de icopor','Hoja de papel'], correct:2 },
+  { q:'¿Qué son los microplásticos?', options:['Un tipo de vidrio reciclado','Fragmentos de plástico menores a 5 mm','Una marca de bolsas biodegradables','Residuos orgánicos compactados'], correct:1 },
+  { q:'¿Qué sustancias libera la quema de plástico y afectan la salud respiratoria?', options:['Oxígeno puro','Vapor de agua','Dioxinas y furanos','Nitrógeno líquido'], correct:2 },
+  { q:'¿Qué porcentaje del plástico producido en el mundo se recicla, aproximadamente?', options:['90%','50%','Menos del 10%','25%'], correct:2 },
+  { q:'Reciclar por sí solo, ¿resuelve completamente el problema de los residuos?', options:['Sí, totalmente','No, también hay que reducir y reutilizar','No tiene ningún efecto','Solo funciona con el vidrio'], correct:1 },
+  { q:'¿Por qué las tapas de botella son peligrosas para la fauna cercana?', options:['Porque son tóxicas al tacto','Porque se confunden con comida','Porque atraen rayos','Porque son magnéticas'], correct:1 },
+  { q:'Un ciclo escolar completo (de preescolar a grado once) dura aproximadamente:', options:['6 años','12 años','20 años','30 años'], correct:1 },
+];
+
+/* ---------------- ICONS (solo para tarjetas de impacto) ---------------- */
+function icon(name){
+  const icons = {
+    health:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9A5 5 0 0 1 12 6.5 5 5 0 0 1 21.3 12C19 16.4 12 21 12 21Z" fill="currentColor"/></svg>`,
+    water:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 2s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13Z" fill="currentColor"/></svg>`,
+    animal:`<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="currentColor"/><circle cx="7" cy="5" r="2.4" fill="currentColor"/><circle cx="17" cy="5" r="2.4" fill="currentColor"/></svg>`,
+    people:`<svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor" opacity="0.75"/><path d="M2 21c0-3.5 2.7-6 6-6s6 2.5 6 6" fill="currentColor"/><path d="M14.5 21c0-2.8 1.9-5 4.5-5s4.5 2.2 4.5 5" fill="currentColor" opacity="0.75"/></svg>`,
+  };
+  return icons[name] || '';
+}
+
+/* ---------------- WASTE PICKER + DIAL ---------------- */
+const pickerEl = document.getElementById('wastePicker');
+wasteItems.forEach(item=>{
+  const b = document.createElement('button');
+  b.className='waste-card';
+  b.innerHTML = `<span class="nm">${item.name}</span>
+    <span class="yr">${item.years>=1000000 ? '≈ 1.000.000+ años' : item.years+' años aprox.'}</span>`;
+  b.addEventListener('click', ()=> selectWaste(item.id, b));
+  pickerEl.appendChild(b);
+});
+
+function selectWaste(id, btnEl){
+  document.querySelectorAll('.waste-card').forEach(c=>c.classList.remove('active'));
+  btnEl.classList.add('active');
+  const item = wasteItems.find(w=>w.id===id);
+  const gens = item.years/12;
+  const gensDisplay = item.years>=1000000 ? '∞' : Math.max(1, Math.round(gens));
+  document.getElementById('dialItem').textContent = item.name;
+  document.getElementById('dialGens').innerHTML = `${gensDisplay}<small id="dialSmall">generaciones de estudiantes del Nacional (ciclos de 12 años)</small>`;
+  document.getElementById('dialCaption').innerHTML = `<b>${item.years>=1000000 ? 'más de 1.000.000 de años' : item.years+' años'}</b> — ${item.caption}`;
+
+  const minLog = Math.log10(0.5), maxLog = Math.log10(1000000);
+  const val = Math.min(Math.max(item.years, 0.5), 1000000);
+  const t = (Math.log10(val) - minLog) / (maxLog - minLog);
+  const angle = -80 + t*160;
+  document.getElementById('needle').style.transform = `rotate(${angle}deg)`;
+
+  const circumference = 283;
+  const offset = circumference - (t*circumference);
+  document.getElementById('dialProgress').style.strokeDashoffset = offset;
+}
+selectWaste('botella', pickerEl.children[11]);
+
+/* ---------------- BAR CHART ---------------- */
+const chartEl = document.getElementById('barChart');
+const maxLog = Math.log10(1000000);
+compareItems.forEach((it)=>{
+  const row = document.createElement('div');
+  row.className='bar-row';
+  const pct = Math.max(3, (Math.log10(Math.max(it.years,0.01)) / maxLog) * 100);
+  row.innerHTML = `<span class="bar-label">${it.name}</span>
+    <span class="bar-track"><span class="bar-fill ${it.cls}" data-pct="${pct}"></span></span>
+    <span class="bar-value">${it.label}</span>`;
+  chartEl.appendChild(row);
+});
+setTimeout(()=>{
+  document.querySelectorAll('.bar-fill').forEach(f=>{ f.style.width = f.dataset.pct+'%'; });
+}, 200);
+
+/* ---------------- IMPACT CARDS ---------------- */
+const impactGrid = document.getElementById('impactGrid');
+impactCards.forEach(card=>{
+  const el = document.createElement('button');
+  el.className='flip-card';
+  el.setAttribute('aria-label', card.title+', toca para ver el detalle');
+  el.innerHTML = `<div class="flip-inner">
+    <div class="flip-face flip-front">
+      <span class="ic" style="color:var(--ocean-deep)">${icon(card.icon)}</span>
+      <h3>${card.title}</h3>
+      <span class="tap">Toca para ver el impacto →</span>
+    </div>
+    <div class="flip-face flip-back">
+      <p>${card.back}</p>
+      <span class="tap">← Volver</span>
+    </div>
+  </div>`;
+  el.style.cssText = 'background:none; border:none; padding:0; text-align:left; width:100%;';
+  el.addEventListener('click', ()=> el.classList.toggle('flipped'));
+  impactGrid.appendChild(el);
+});
+
+/* ---------------- FACTS ACCORDION ---------------- */
+const factsList = document.getElementById('factsList');
+facts.forEach((f,i)=>{
+  const item = document.createElement('div');
+  item.className='fact-item';
+  item.innerHTML = `<button class="fact-q">
+      <span><span class="num">0${i+1}</span>${f.q}</span>
+      <span class="fact-plus"></span>
+    </button>
+    <div class="fact-a"><div class="fact-a-inner">${f.a}</div></div>`;
+  const btn = item.querySelector('.fact-q');
+  btn.addEventListener('click', ()=>{
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.fact-item').forEach(fi=>fi.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+  factsList.appendChild(item);
+});
+
+/* ---------------- GAME ---------------- */
+const gameStage = document.getElementById('gameStage');
+const plasticEmojis = ['🧴','🥤','🛍️','🥡','🧃','🪥','🍽️','🥛'];
+const organicEmojis = ['🍌','🍂','🍎','🥭'];
+let gameRunning=false, score=0, lives=3, timeLeft=45;
+let spawnTimer=null, countdownTimer=null, rafId=null, items=[];
+
+function startGame(){
+  score=0; lives=3; timeLeft=45; items=[];
+  gameStage.innerHTML='';
+  gameRunning=true;
+  updateHud();
+  spawnTimer = setInterval(spawnItem, 850);
+  countdownTimer = setInterval(()=>{
+    timeLeft--; updateHud();
+    if(timeLeft<=0) endGame();
+  }, 1000);
+  rafId = requestAnimationFrame(gameLoop);
+}
+
+function spawnItem(){
+  if(!gameRunning) return;
+  const isPlastic = Math.random() < 0.72;
+  const emoji = isPlastic ? plasticEmojis[Math.floor(Math.random()*plasticEmojis.length)] : organicEmojis[Math.floor(Math.random()*organicEmojis.length)];
+  const el = document.createElement('button');
+  el.className='game-item';
+  el.setAttribute('aria-label', isPlastic ? 'Residuo plástico, tócalo' : 'Residuo orgánico, déjalo caer');
+  el.textContent = emoji;
+  const stageWidth = gameStage.clientWidth;
+  const x = 20 + Math.random()*Math.max(40, stageWidth-60);
+  el.style.left = x+'px';
+  el.style.top = '-40px';
+  gameStage.appendChild(el);
+  const speed = 1.3 + Math.random()*1.1 + (45-timeLeft)*0.018;
+  const obj = {el, y:-40, speed, isPlastic, resolved:false};
+  el.addEventListener('click', ()=> resolveItem(obj, true));
+  items.push(obj);
+}
+
+function gameLoop(){
+  if(!gameRunning) return;
+  const stageHeight = gameStage.clientHeight;
+  items.forEach(obj=>{
+    if(obj.resolved) return;
+    obj.y += obj.speed;
+    obj.el.style.top = obj.y+'px';
+    if(obj.y > stageHeight-40){
+      resolveItem(obj, false);
+    }
+  });
+  rafId = requestAnimationFrame(gameLoop);
+}
+
+function resolveItem(obj, clicked){
+  if(obj.resolved) return;
+  obj.resolved = true;
+  if(clicked){
+    if(obj.isPlastic){ score+=10; showToast(obj, '+10', 'var(--moss)'); }
+    else { score = Math.max(0, score-5); showToast(obj, '-5', 'var(--warn)'); }
+  } else {
+    if(obj.isPlastic){ lives--; showToast(obj, 'Cayó a la tierra', 'var(--warn)'); }
+    else { score+=2; showToast(obj, '+2 abono natural', 'var(--moss)'); }
+  }
+  if(obj.el.parentNode) obj.el.remove();
+  updateHud();
+  if(lives<=0 && gameRunning) endGame();
+}
+
+function showToast(obj, text, color){
+  const t = document.createElement('div');
+  t.className='toast';
+  t.style.left = obj.el.style.left;
+  t.style.top = obj.y+'px';
+  t.style.color = color;
+  t.textContent = text;
+  gameStage.appendChild(t);
+  setTimeout(()=>{ if(t.parentNode) t.remove(); }, 1000);
+}
+
+function updateHud(){
+  document.getElementById('hudScore').textContent = 'Puntos: '+score;
+  document.getElementById('hudLives').textContent = '❤️'.repeat(Math.max(0,lives)) + '🖤'.repeat(3-Math.max(0,lives));
+  document.getElementById('hudTime').textContent = 'Tiempo: '+Math.max(0,timeLeft)+'s';
+}
+
+function endGame(){
+  gameRunning=false;
+  clearInterval(spawnTimer); clearInterval(countdownTimer); cancelAnimationFrame(rafId);
+  items.forEach(o=>{ if(o.el.parentNode) o.el.remove(); });
+  let tier, msg;
+  if(score>=150){ tier='🌍 Guardián del planeta'; msg='Atrapaste casi todo antes de que llegara al suelo. Así se ve el cuidado real del entorno.'; }
+  else if(score>=80){ tier='🌱 Vas por buen camino'; msg='Buen ojo. Sigue practicando para no dejar pasar ningún residuo.'; }
+  else { tier='♻️ Sigue intentando'; msg='Varios residuos llegaron al suelo. Vuelve a intentarlo y mejora tu puntaje.'; }
+  gameStage.innerHTML = `<div class="game-overlay">
+    <h3>${tier}</h3>
+    <p>Puntaje final: <b>${score}</b> — ${msg}</p>
+    <button class="btn btn-primary" id="gameRestartBtn">Jugar de nuevo</button>
+  </div>`;
+  document.getElementById('gameRestartBtn').addEventListener('click', startGame);
+}
+
+document.getElementById('gameStartBtn').addEventListener('click', startGame);
+
+/* ---------------- QUIZ ---------------- */
+let quizIndex=0, quizScore=0, quizAnswered=false;
+
+function renderQuiz(){
+  const container = document.getElementById('quizBody');
+  const q = quizQuestions[quizIndex];
+  container.innerHTML = `<div class="quiz-q">${quizIndex+1}. ${q.q}</div><div class="quiz-opts" id="quizOpts"></div>`;
+  const optsEl = document.getElementById('quizOpts');
+  q.options.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt';
+    b.textContent=opt;
+    b.addEventListener('click', ()=>selectAnswer(i));
+    optsEl.appendChild(b);
+  });
+  updateQuizDots();
+  document.getElementById('quizNextBtn').disabled = true;
+  document.getElementById('quizNextBtn').textContent = quizIndex===quizQuestions.length-1 ? 'Ver resultado' : 'Siguiente';
+  document.getElementById('quizProgressLabel').textContent = `Pregunta ${quizIndex+1} de ${quizQuestions.length}`;
+  quizAnswered=false;
+}
+
+function selectAnswer(i){
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q = quizQuestions[quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((o,idx)=>{
+    if(idx===q.correct) o.classList.add('correct');
+    else if(idx===i) o.classList.add('incorrect');
+    o.disabled=true;
+  });
+  if(i===q.correct) quizScore++;
+  document.getElementById('quizNextBtn').disabled=false;
+}
+
+function updateQuizDots(){
+  const wrap = document.getElementById('quizProgress');
+  wrap.innerHTML='';
+  quizQuestions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='quiz-dot'+(i<quizIndex?' done':i===quizIndex?' current':'');
+    wrap.appendChild(d);
+  });
+}
+
+document.getElementById('quizNextBtn').addEventListener('click', ()=>{
+  if(quizIndex < quizQuestions.length-1){ quizIndex++; renderQuiz(); }
+  else { showQuizResult(); }
+});
+
+function showQuizResult(){
+  document.getElementById('quizActive').style.display='none';
+  const resultEl = document.getElementById('quizResult');
+  resultEl.style.display='block';
+  const total = quizQuestions.length;
+  let tier, msg;
+  if(quizScore===total){ tier='🌍 Puntaje perfecto'; msg='Dominas el contenido. Compártelo con un compañero.'; }
+  else if(quizScore>=total*0.6){ tier='🌱 Buen manejo del tema'; msg='Vas bien. Repasa las preguntas que fallaste y vuelve a intentar.'; }
+  else{ tier='♻️ Sigue repasando'; msg='Vuelve a recorrer el reloj generacional y la comparativa, luego inténtalo de nuevo.'; }
+  resultEl.innerHTML = `<div class="quiz-result"><h3>${tier}</h3><p>Obtuviste ${quizScore} de ${total} respuestas correctas. ${msg}</p><button class="btn btn-primary" id="quizRestartBtn">Volver a intentar</button></div>`;
+  document.getElementById('quizRestartBtn').addEventListener('click', restartQuiz);
+}
+
+function restartQuiz(){
+  quizIndex=0; quizScore=0;
+  document.getElementById('quizActive').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  renderQuiz();
+}
+renderQuiz();
+
+/* ---------------- PLEDGE ---------------- */
+const pledgeList = document.getElementById('pledgeList');
+pledgeOptions.forEach((text,i)=>{
+  const label = document.createElement('label');
+  label.className='pledge-item';
+  label.innerHTML = `<input type="checkbox" data-idx="${i}"><span>${text}</span>`;
+  pledgeList.appendChild(label);
+});
+pledgeList.addEventListener('change', ()=>{
+  const total = pledgeOptions.length;
+  const checked = pledgeList.querySelectorAll('input:checked').length;
+  document.getElementById('pledgeFill').style.width = (checked/total*100)+'%';
+  document.getElementById('pledgeLabel').textContent = `${checked} de ${total} compromisos marcados`;
+});
+</script>
+
+</body>
+</html>
